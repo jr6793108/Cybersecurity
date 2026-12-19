@@ -4,7 +4,44 @@ Welcome to my hands-on cybersecurity engineering portfolio.
 
 I am an experienced network and telecommunications engineering professional developing practical expertise in Identity and Access Management (IAM), security monitoring, incident response, phishing detection, network traffic triage, and cybersecurity operations.
 
-## Featured projects
+## Featured Project - AI-NOC-SOC Command Center
+
+An integrated Network and Security Operations lab
+demonstrating modern infrastructure observability,
+network performance monitoring, security event
+correlation and operational resilience.
+
+### Key Technologies
+
+- Grafana and Grafana Image Renderer
+- Prometheus and Node Exporter
+- NetAlertX
+- Wazuh and OpenSearch
+- Ubuntu Linux and Docker
+- VMware ESXi
+- OPNsense, WireGuard and nftables
+
+### Project Accomplishments
+
+- Six operational Grafana dashboards
+- Unified NOC/SOC Command Center
+- 15 validated infrastructure and network metrics
+- Secure API integration and credential rotation
+- Network availability and performance monitoring
+- Dashboard backup and recovery testing
+- SHA-256 verification of project evidence
+
+![AI-NOC-SOC Architecture](AI-NOC-SOC/architecture/AI-NOC-SOC-Architecture.png)
+
+**Project Resources**
+
+- [AI-NOC-SOC Project](AI-NOC-SOC/README.md)
+- [Implementation Guide](AI-NOC-SOC/docs/IMPLEMENTATION.md)
+- [Validation Report](AI-NOC-SOC/docs/VALIDATION.md)
+- [Security Hardening](AI-NOC-SOC/docs/SECURITY.md)
+- [Backup and Recovery](AI-NOC-SOC/docs/RECOVERY.md)
+- [Dashboard Evidence](AI-NOC-SOC/evidence/)
+- [Project Completion Sheet (PDF)](AI-NOC-SOC/docs/AI-NOC-SOC-Phase-5.11-Completion.pdf)
 
 | Project | Focus | Status |
 | --- | --- | --- |
