@@ -1,0 +1,10 @@
+# Reference queries, observed metric names. Run individually in Grafana Explore.
+noc_notification_records{scope="test"}
+noc_alert_event_records{scope="test"}
+noc_alert_instances{scope="test"}
+sum(noc_incidents{scope="test"})
+noc_incidents{scope="test",status="open"}
+noc_incidents{scope="test",status="resolved"}
+sum(noc_incidents{scope="operational"})
+count(up)
+sum(up)

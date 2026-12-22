@@ -1,71 +1,46 @@
-# AI-NOC-SOC | Network and Security Operations Lab
+# AI-NOC-SOC v1.0 | AI-assisted network operations laboratory
 
-**Jerry Ruiz | Hands-on engineering portfolio | Baseline: December 18, 2026**
+**Jerry Ruiz | Technical acceptance: December 22, 2026**
 
-A self-managed, integrated network and security operations lab that brings asset discovery, host telemetry and security events into a unified Grafana Command Center. This extends my VMware-based IAM and Wazuh SOC lab and applies my network engineering and service operations experience to modern observability.
+A hands-on Ubuntu 24.04 LTS / VMware-based observability and incident-management lab combining network monitoring, security visibility, Python automation and local AI inference. Builds on telecommunications and NOC engineering experience.
 
 ## Architecture
+![Logical architecture](architecture/architecture.png)
 
-![AI-NOC-SOC logical architecture](architecture/AI-NOC-SOC-Architecture.png)
+Prometheus collects metrics, Grafana evaluates alerts and sends firing/resolved notifications to a local webhook. Python normalizes and deduplicates events, correlates alert identities into SQLite incidents, and exports incident counts to Prometheus. A separate read-only reporter generates JSON advisories using Ollama and Qwen 2.5 1.5B. NetAlertX device discovery and Wazuh SOC monitoring operate alongside the custom pipeline; direct event integration from those systems is not verified.
 
-The diagram intentionally omits addresses, credentials and infrastructure identifiers. It illustrates logical data flows rather than every physical connection.
+![Incident workflow](architecture/workflow.png)
 
-## Technology stack
+## Acceptance evidence
+| Metric | Observed |
+|---|---:|
+| Prometheus scrape targets up | 11/11 |
+| Test notifications | 10 |
+| Test alert records | 22 |
+| Unique test alert instances | 12 |
+| Test incidents | 6 |
+| Open historical test incidents | 2 |
+| Resolved test incidents | 4 |
+| Live operational incidents | 0 |
+| Restored file checksums | 26/26 |
+| Restored DB foreign key violations | 0 |
 
-| Component | Role |
-|---|---|
-| VMware ESXi / Ubuntu 24.04 LTS | Virtualized Linux lab platform |
-| OPNsense / WireGuard / SSH | Controlled remote administrative access |
-| NetAlertX | Network asset discovery and availability |
-| Wazuh / Wazuh Indexer / Filebeat | Security event collection and indexing |
-| Prometheus / Node Exporter | Host and network telemetry |
-| Grafana / Infinity / OpenSearch data source | Unified visualization |
-| Grafana Image Renderer | Dashboard evidence exports |
-| Docker / nftables / systemd | Service deployment and access controls |
+The final live **test** incident fired at 15:11:00 CST and resolved at 15:16:30 CST on December 22 (330 s recorded interval). Staging separately exercised a simulated interface-down incident (180 s interval), report generation, an isolated connectivity failure and recovery (11.623 s service runtime on the observed recovery run). No real switch failure was injected. The restored package matched the private source copy and passed SQLite checks.
 
-## Command Center
-
-Two operational views: **Network and Security Operations** and **Infrastructure and Network Performance**. The Command Center links to five operational dashboards using a dedicated navigation tag, excluding recovery-test dashboards.
-
-| Dashboard | Purpose |
-|---|---|
-| Command Center | Unified NOC/SOC and infrastructure overview |
-| Infrastructure Operations | Host CPU, memory and resource health |
-| Network Operations | Asset inventory and connectivity |
-| Network Performance | Interface status, link speed, MTU, throughput, utilization, packet rates, errors and drops |
-| Security Operations | Alerts, severity and security event trends |
-| Storage Operations | Filesystem and disk telemetry |
-
-## Demonstrated results
-
-- Five Docker services running; Wazuh services, Filebeat and the dedicated firewall service active at acceptance.
-- Two Prometheus scrape targets healthy, with 15 of 15 selected metrics available.
-- Five discovered assets online at the time of the dashboard capture.
-- Linux interface operational; zero interface errors and drops displayed over the selected capture range.
-- Eight JSON exports and three PNG evidence files passed SHA-256 verification (11/11); includes historical Command Center copies.
-- Latest Command Center JSON passed seven content-presence checks.
-- Network Performance dashboard imported into an isolated recovery folder and displayed live metrics.
+## Security and reliability
+- Dedicated service identities, restricted database/report permissions and webhook read-only access for the correlator.
+- Core service endpoints were observed bound to loopback. Remote TCP negative tests were observed; their results alone do not isolate firewall from routing.
+- 60-second correlation and 120-second reporting schedules; advisory-only AI, no automatic device changes.
+- The final model guessed an unsupported driver root cause. Human review is mandatory; richer network evidence and stronger grounding are future improvements.
+- Backup extraction and database recovery verified; full VM and complete observability-stack recovery not demonstrated.
 
 ## Documentation
-
-- [Implementation and architecture notes](docs/IMPLEMENTATION.md)
-- [Operational acceptance report](docs/VALIDATION.md)
-- [Security controls and boundaries](docs/SECURITY.md)
-- [Backup and recovery](docs/RECOVERY.md)
-- [Project completion sheet](docs/AI-NOC-SOC-Phase-5.11-Completion.pdf)
+- [Operations and recovery runbook](docs/operations.md)
+- [Technical validation and limitations](docs/validation.md)
+- [Reference PromQL queries](examples/incident-queries.promql)
+- [Career portfolio text](docs/career.md)
 
 ## Scope and next steps
+This repository package is documentation plus sanitized query examples, **not a turnkey deployment**. Original server scripts, credentials, event history, firewall dump, databases and recovery archive are intentionally excluded. Review and sanitize your own configuration files separately before publishing.
 
-This is a lab implementation, not a production SLA or penetration test. The 10 Gb/s link indication refers to the virtual interface, not measured Internet capacity. Full off-host recovery and restoration of the latest Command Center are pending. Alert delivery, WAN probes, Python automation and AI-assisted operations are future milestones; the current name reflects the project roadmap, not an implemented AI capability.
-
-Raw exports, logs and deployment secrets are intentionally excluded from this publication package.
-
-## Credential Lifecycle Management
-
-Completed a controlled API credential rotation,
-including protected credential storage, service
-recreation, authentication validation, Grafana
-integration recovery, and post-change security testing.
-
-The replacement credential was accepted and the
-previous credential was rejected.
+Next project: inspect the existing Containerlab topology, build a Nokia SR Linux spine-leaf EVPN/VXLAN fabric, collect gNMI telemetry and integrate switch evidence into AIOps.
