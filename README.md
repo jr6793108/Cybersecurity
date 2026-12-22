@@ -1,71 +1,128 @@
 # Cybersecurity Portfolio
 
-Welcome to my hands-on cybersecurity engineering portfolio.
+Welcome to my hands-on cybersecurity and network engineering portfolio.
 
-I am an experienced network and telecommunications engineering professional developing practical expertise in Identity and Access Management (IAM), security monitoring, incident response, phishing detection, network traffic triage, and cybersecurity operations.
+I am an experienced network and telecommunications engineering professional with a background in network design, operations and service assurance. My portfolio demonstrates practical expertise in network automation, AIOps, observability, Identity and Access Management (IAM), security monitoring, incident response, phishing detection, network traffic triage, and cybersecurity operations.
 
-## AI-NOC-SOC v1.0 — AI-Enabled Network and Security Operations Center
+## Featured Project - AI-NOC-SOC v1.0 Command Center
 
-**Status:** Completed  
-**Completion Date:** December 22, 2026
+**Project status: Technical lab acceptance completed | December 22, 2026**
 
-Designed and implemented an AI-assisted Network and Security Operations Center laboratory that integrates network observability, cybersecurity monitoring, automated incident management, Python-based correlation, and locally hosted artificial intelligence.
+An integrated AI-enabled Network and Security Operations Center laboratory demonstrating modern infrastructure observability, network performance monitoring, automated incident correlation, operational resilience and locally hosted artificial intelligence.
 
-### Project capabilities
+### Key Technologies
 
-- Prometheus metrics collection and infrastructure monitoring
-- Grafana dashboards and automated alerting
-- NetAlertX network discovery
-- Wazuh security monitoring
-- Python-based webhook ingestion and event deduplication
-- SQLite incident management and lifecycle tracking
-- Automated incident correlation and recovery
-- Local AI-assisted incident analysis using Ollama and Qwen 2.5
-- Linux service automation using systemd
-- Least-privilege service access and security hardening
-- Application backup and restoration validation
+- Grafana and Grafana Image Renderer
+- Prometheus, Node Exporter and Blackbox Exporter
+- NetAlertX
+- Wazuh and OpenSearch
+- Ubuntu Linux and Docker
+- VMware ESXi
+- OPNsense, WireGuard and nftables
+- Python, SQLite, JSON and JSONL
+- Ollama and Qwen 2.5 (1.5B)
+- Linux systemd automation and PromQL
 
-### Technical acceptance results
+### Project Accomplishments
 
-| Validation Metric | Result |
-|---|---|
-| Prometheus monitoring targets | 11/11 operational |
+- Six operational Grafana dashboards and unified NOC/SOC Command Center
+- Fifteen previously validated infrastructure and network metrics
+- Secure API integration and credential rotation
+- Network availability and performance monitoring
+- Automated webhook ingestion and duplicate event detection
+- Python-based incident correlation and SQLite incident lifecycle tracking
+- Separation of test and operational incident records
+- Custom Prometheus incident metrics exported to Grafana
+- Local AI-assisted incident reporting with mandatory human review
+- Automated incident processing and reporting through systemd timers
+- AI reporter connectivity failure isolation and recovery
+- Least-privilege service account access and restricted file permissions
+- Dashboard backup and recovery testing
+- SHA-256 verification of project evidence and isolated application backup restoration
+
+### Final Project Acceptance Results
+
+| Validation metric | Final result |
+| --- | --- |
+| Prometheus monitoring targets | 11/11 responding |
 | Test notifications processed | 10 |
-| Alert events processed | 22 |
-| Unique alert instances | 12 |
-| Test incidents correlated | 6 |
+| Test alert events processed | 22 |
+| Unique test alert instances | 12 |
+| Total test incidents | 6 |
+| Open historical test incidents | 2 |
 | Resolved test incidents | 4 |
-| Remaining historical open test incidents | 2 |
-| AI reporting failure isolation and recovery | PASS |
-| Backup restoration checksums | 26/26 PASS |
-| Database integrity | PASS |
+| Stored operational incidents | 0 |
+| Final alert firing-to-resolution test | 330-second recorded interval |
+| Automated incident correlation | PASS |
+| AI reporter failure isolation and recovery | PASS |
+| AI reporter recovery run | 1 report generated; exit code 0 |
+| Restored backup file checksums | 26/26 PASS |
+| SQLite database integrity | PASS |
 | Foreign key violations | 0 |
+| Isolated application backup restoration | PASS |
+| Evidence-based AI root cause accuracy | Known limitation |
 
-The platform uses AI-generated recommendations as advisory information and requires human review. Autonomous network remediation is not enabled, and evidence-based root cause analysis is an identified area for future improvement.
-
-### Architecture
+### Network Architecture
 
 ![AI-NOC-SOC Network Architecture](AI-NOC-SOC/architecture/architecture.png)
 
-### Project documentation
+The custom incident pipeline receives Grafana alert notifications, normalizes and deduplicates events, correlates incidents in SQLite, and publishes incident metrics to Prometheus. A separate read-only reporting process produces local AI advisories. NetAlertX and Wazuh provide parallel discovery and security visibility; direct event integration from those systems into the custom incident pipeline has not been validated.
 
-- [Project README](AI-NOC-SOC/README.md)
-- [Project Completion Report](AI-NOC-SOC/docs/AI-NOC-SOC-v1.0-Project-Completion-Report.pdf)
-- [Executive Summary](AI-NOC-SOC/docs/AI-NOC-SOC-v1.0-Executive-Summary.pdf)
+### Incident Management Workflow
+
+![AI-NOC-SOC Incident Management Workflow](AI-NOC-SOC/architecture/workflow.png)
+
+### AI Governance and Operational Safety
+
+AI-generated recommendations are advisory and require human review and verification against available network evidence. Autonomous network remediation is not enabled.
+
+The final acceptance test exposed an unsupported model inference about a network interface driver. Report generation and recovery were validated, but evidence-grounded root cause analysis remains a known limitation to address before integrating real network devices.
+
+The final live acceptance alert was a test alert, and the operational-classified interface failure was simulated in a separate staging database. The verified recovery covered the application backup package, not a full virtual machine or complete monitoring-stack restoration.
+
+### Project Resources
+
+**Final v1.0 Documentation**
+
+- [AI-NOC-SOC Project README](AI-NOC-SOC/README.md)
+- [Project Completion Report (PDF)](AI-NOC-SOC/docs/AI-NOC-SOC-v1.0-Project-Completion-Report.pdf)
+- [Executive Summary (PDF)](AI-NOC-SOC/docs/AI-NOC-SOC-v1.0-Executive-Summary.pdf)
+- [Operations and Recovery Runbook](AI-NOC-SOC/docs/operations.md)
+- [Final Technical Validation](AI-NOC-SOC/docs/validation.md)
+- [Network Architecture Diagram](AI-NOC-SOC/architecture/architecture.png)
 - [Incident Management Workflow](AI-NOC-SOC/architecture/workflow.png)
-- [Operational Maintenance and Recovery Runbook](AI-NOC-SOC/docs/operations.md)
-- [Technical Validation](AI-NOC-SOC/docs/validation.md)
+- [Prometheus Query Examples](AI-NOC-SOC/examples/incident-queries.promql)
 
-### Future development
+**Implementation and Historical Documentation (Phase 5.11)**
 
-Integration of a Nokia SR Linux data center fabric using Containerlab, BGP, EVPN/VXLAN, gNMI streaming telemetry, and evidence-based AI network diagnostics.
+- [Original Architecture Diagram](AI-NOC-SOC/architecture/AI-NOC-SOC-Architecture.png)
+- [Implementation Guide](AI-NOC-SOC/docs/IMPLEMENTATION.md)
+- [Validation Report](AI-NOC-SOC/docs/VALIDATION.md)
+- [Security Hardening](AI-NOC-SOC/docs/SECURITY.md)
+- [Backup and Recovery](AI-NOC-SOC/docs/RECOVERY.md)
+- [Dashboard Evidence](AI-NOC-SOC/evidence/)
+- [Phase 5.11 Project Completion Sheet (PDF)](AI-NOC-SOC/docs/AI-NOC-SOC-Phase-5.11-Completion.pdf)
+
+### Future Development - Phase 6 (Planned)
+
+Nokia SR Linux Data Center Fabric and AIOps Integration, building on prior Nokia network operations experience:
+
+- Containerlab network simulation and spine-leaf switching architecture
+- BGP underlay and EVPN/VXLAN overlay networking
+- gNMI streaming network telemetry
+- Integration with Prometheus, Grafana and the AI-NOC-SOC incident pipeline
+- Evidence-based AI incident diagnostics and event-driven network automation
+- Exploration of Nokia EDA
+
+## Portfolio Projects
 
 | Project | Focus | Status |
 | --- | --- | --- |
+| [AI-NOC-SOC](AI-NOC-SOC/) | AIOps, observability, Prometheus, Grafana, Python automation, incident correlation and local AI reporting | v1.0 lab acceptance complete - December 22, 2026 |
 | [IAM Lab](IAM-Lab/) | Active Directory, RBAC, delegated administration, Group Policy, identity security assessment, and security auditing | Lab projects documented |
 | [SOC Lab](SOC-Lab/) | Wazuh monitoring, Windows security events, file integrity monitoring, alert investigation, and incident response | Lab exercises documented |
-| [Phishing Email Analyser](Phishing-Email-Analyser/) | Privacy-first, browser-based phishing detection with explainable risk scoring and security recommendations | Production v1.1 — educational use |
-| [Network Traffic Triage Tool](Network-Traffic-Triage-Tool/) | Wireshark CSV analysis, network traffic statistics, and explainable rule-based security alerts | Phase 3 complete — 32/32 automated tests passed |
+| [Phishing Email Analyser](Phishing-Email-Analyser/) | Privacy-first, browser-based phishing detection with explainable risk scoring and security recommendations | Production v1.1 - educational use |
+| [Network Traffic Triage Tool](Network-Traffic-Triage-Tool/) | Wireshark CSV analysis, network traffic statistics, and explainable rule-based security alerts | Phase 3 complete - 32/32 automated tests passed |
 
 ## Phishing Email Analyser
 
@@ -97,10 +154,41 @@ This architecture illustrates my VMware ESXi-based cybersecurity lab environment
 
 The [IAM Lab](IAM-Lab/) supports hands-on exercises in identity lifecycle management, RBAC, delegated administration, Group Policy, and security auditing. The [SOC Lab](SOC-Lab/) extends the environment with Windows security event monitoring, file integrity monitoring, security alert investigation, and incident response exercises.
 
-## Technical skills
+## Technical Skills
 
-Active Directory, RBAC, identity lifecycle management, PowerShell, Windows security auditing, VMware ESXi, OPNsense, WireGuard, Wazuh, incident response, phishing analysis, Wireshark CSV interpretation, network traffic triage, security alert investigation, HTML, CSS, and JavaScript.
+### Network Engineering and Operations
 
-## Career focus
+TCP/IP, network troubleshooting, infrastructure monitoring, BGP, MPLS, L3VPN, VRF, FRRouting, Containerlab, network availability and performance management.
 
-IAM Analyst, Identity Security Analyst, SOC Analyst, Security Analyst, and Cybersecurity Operations roles.
+### AIOps and Observability
+
+Grafana, Grafana Image Renderer, Prometheus, PromQL, Node Exporter, Blackbox Exporter, NetAlertX, Ollama, Qwen 2.5, AI-assisted incident reporting, automated incident correlation and operational resilience.
+
+### Automation and Development
+
+Python, SQLite, SQL, PowerShell, Bash, systemd, REST APIs, JSON, JSONL, HTML, CSS, JavaScript, Git and GitHub.
+
+### Cybersecurity and Identity Management
+
+Active Directory, RBAC, identity lifecycle management, Windows security auditing, Wazuh, security event monitoring, incident response, phishing analysis, Wireshark CSV interpretation, network traffic triage and security alert investigation.
+
+### Infrastructure and Virtualization
+
+Ubuntu Linux, Windows Server, VMware ESXi, Docker, OPNsense, WireGuard, nftables, backup and recovery, service hardening and least-privilege access.
+
+## Career Focus
+
+I am pursuing opportunities that leverage my telecommunications and network engineering experience while incorporating modern network automation, cloud infrastructure, cybersecurity and AI-enabled operations.
+
+Target roles include:
+
+- Senior Network Engineer
+- Network Automation Engineer
+- AIOps Engineer
+- Network Observability Engineer
+- Cloud Operations Engineer
+- Infrastructure Engineer
+- Network Security Engineer
+- Cybersecurity Operations Engineer
+- SOC Engineer
+- Identity and Access Management Analyst
