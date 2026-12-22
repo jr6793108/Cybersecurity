@@ -4,44 +4,61 @@ Welcome to my hands-on cybersecurity engineering portfolio.
 
 I am an experienced network and telecommunications engineering professional developing practical expertise in Identity and Access Management (IAM), security monitoring, incident response, phishing detection, network traffic triage, and cybersecurity operations.
 
-## Featured Project - AI-NOC-SOC Command Center
+## AI-NOC-SOC v1.0 — AI-Enabled Network and Security Operations Center
 
-An integrated Network and Security Operations lab
-demonstrating modern infrastructure observability,
-network performance monitoring, security event
-correlation and operational resilience.
+**Status:** Completed  
+**Completion Date:** December 22, 2026
 
-### Key Technologies
+Designed and implemented an AI-assisted Network and Security Operations Center laboratory that integrates network observability, cybersecurity monitoring, automated incident management, Python-based correlation, and locally hosted artificial intelligence.
 
-- Grafana and Grafana Image Renderer
-- Prometheus and Node Exporter
-- NetAlertX
-- Wazuh and OpenSearch
-- Ubuntu Linux and Docker
-- VMware ESXi
-- OPNsense, WireGuard and nftables
+### Project capabilities
 
-### Project Accomplishments
+- Prometheus metrics collection and infrastructure monitoring
+- Grafana dashboards and automated alerting
+- NetAlertX network discovery
+- Wazuh security monitoring
+- Python-based webhook ingestion and event deduplication
+- SQLite incident management and lifecycle tracking
+- Automated incident correlation and recovery
+- Local AI-assisted incident analysis using Ollama and Qwen 2.5
+- Linux service automation using systemd
+- Least-privilege service access and security hardening
+- Application backup and restoration validation
 
-- Six operational Grafana dashboards
-- Unified NOC/SOC Command Center
-- 15 validated infrastructure and network metrics
-- Secure API integration and credential rotation
-- Network availability and performance monitoring
-- Dashboard backup and recovery testing
-- SHA-256 verification of project evidence
+### Technical acceptance results
 
-![AI-NOC-SOC Architecture](AI-NOC-SOC/architecture/AI-NOC-SOC-Architecture.png)
+| Validation Metric | Result |
+|---|---|
+| Prometheus monitoring targets | 11/11 operational |
+| Test notifications processed | 10 |
+| Alert events processed | 22 |
+| Unique alert instances | 12 |
+| Test incidents correlated | 6 |
+| Resolved test incidents | 4 |
+| Remaining historical open test incidents | 2 |
+| AI reporting failure isolation and recovery | PASS |
+| Backup restoration checksums | 26/26 PASS |
+| Database integrity | PASS |
+| Foreign key violations | 0 |
 
-**Project Resources**
+The platform uses AI-generated recommendations as advisory information and requires human review. Autonomous network remediation is not enabled, and evidence-based root cause analysis is an identified area for future improvement.
 
-- [AI-NOC-SOC Project](AI-NOC-SOC/README.md)
-- [Implementation Guide](AI-NOC-SOC/docs/IMPLEMENTATION.md)
-- [Validation Report](AI-NOC-SOC/docs/VALIDATION.md)
-- [Security Hardening](AI-NOC-SOC/docs/SECURITY.md)
-- [Backup and Recovery](AI-NOC-SOC/docs/RECOVERY.md)
-- [Dashboard Evidence](AI-NOC-SOC/evidence/)
-- [Project Completion Sheet (PDF)](AI-NOC-SOC/docs/AI-NOC-SOC-Phase-5.11-Completion.pdf)
+### Architecture
+
+![AI-NOC-SOC Network Architecture](AI-NOC-SOC/architecture/architecture.png)
+
+### Project documentation
+
+- [Project README](AI-NOC-SOC/README.md)
+- [Project Completion Report](AI-NOC-SOC/docs/AI-NOC-SOC-v1.0-Project-Completion-Report.pdf)
+- [Executive Summary](AI-NOC-SOC/docs/AI-NOC-SOC-v1.0-Executive-Summary.pdf)
+- [Incident Management Workflow](AI-NOC-SOC/architecture/workflow.png)
+- [Operational Maintenance and Recovery Runbook](AI-NOC-SOC/docs/operations.md)
+- [Technical Validation](AI-NOC-SOC/docs/validation.md)
+
+### Future development
+
+Integration of a Nokia SR Linux data center fabric using Containerlab, BGP, EVPN/VXLAN, gNMI streaming telemetry, and evidence-based AI network diagnostics.
 
 | Project | Focus | Status |
 | --- | --- | --- |
